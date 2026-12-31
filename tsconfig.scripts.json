@@ -1,0 +1,10 @@
+{
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "types": ["node"],
+    "allowImportingTsExtensions": true,
+    "noEmit": true
+  },
+  "include": ["scripts"],
+  "exclude": ["scripts/**/__fixtures__", "scripts/annual-update/out", "node_modules", "dist"]
+}

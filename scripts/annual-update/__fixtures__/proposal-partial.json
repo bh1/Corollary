@@ -1,0 +1,56 @@
+{
+  "year": 2027,
+  "generatedAt": "2026-10-26T15:00:00.000Z",
+  "findings": [
+    {
+      "key": "taxBracketsMFJ",
+      "sourceId": "irs-inflation-revproc",
+      "sourceUrl": null,
+      "current": [24800, 100800, 211400, 403550, 512450, 768700],
+      "status": "not-yet-published",
+      "note": "no Rev. Proc. for 2027 among 16 IRS rp-26-N documents"
+    },
+    {
+      "key": "stdDeductionMFJ",
+      "sourceId": "irs-inflation-revproc",
+      "sourceUrl": null,
+      "current": 32200,
+      "status": "not-yet-published",
+      "note": "no Rev. Proc. for 2027 among 16 IRS rp-26-N documents"
+    },
+    {
+      "key": "irsHsaSelfLimit",
+      "sourceId": "irs-hsa-revproc",
+      "sourceUrl": "https://www.irs.gov/pub/irs-drop/rp-26-20.pdf",
+      "current": 4400,
+      "proposed": 4550,
+      "status": "ready"
+    },
+    {
+      "key": "irsHsaFamilyLimit",
+      "sourceId": "irs-hsa-revproc",
+      "sourceUrl": "https://www.irs.gov/pub/irs-drop/rp-26-20.pdf",
+      "current": 8750,
+      "proposed": 9050,
+      "status": "ready"
+    },
+    {
+      "key": "acaFPLBase",
+      "sourceId": "hhs-poverty",
+      "sourceUrl": "https://aspe.hhs.gov/topics/poverty-economic-mobility/poverty-guidelines/api/2026/us/1",
+      "current": 15650,
+      "proposed": 15650,
+      "status": "unchanged"
+    },
+    {
+      "key": "ssWageBase",
+      "sourceId": "ssa-wage-base",
+      "sourceUrl": "https://www.ssa.gov/oact/cola/cbb.html",
+      "current": 184500,
+      "proposed": 190800,
+      "status": "ready"
+    }
+  ],
+  "stateStatus": "skipped",
+  "stateDiffs": []
+}

@@ -1,0 +1,6 @@
+Exempt Amounts Under the Earnings Test
+(Constructed test fixture in the shape of SSA's table; not a saved copy of the live page.)
+Year | Under full retirement age | Year of full retirement age
+2025 | $23,400 | $62,160
+2026 | $24,480 | $65,160
+2027 | $25,560 | $67,920

@@ -1,0 +1,163 @@
+/* Corollary design tokens — Compass (amber accent), light + dark themes.
+   Theme is selected by html[data-theme="dark"|"light"]; dark is the
+   primary theme the app is designed around. This file is the single
+   source of truth for tokens — app-level CSS must not redefine these. */
+
+:root {
+  --r: 6px;
+  --rs: 4px;
+  --font: 'Geist Variable', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --mono: 'Geist Mono Variable', ui-monospace, 'SF Mono', 'Cascadia Mono', Menlo, Consolas, monospace;
+  --font-weight-base: 400;
+
+  /* type scale — one token per size in active use, so no component reaches for a raw px value */
+  --fs-2xs: 10px;
+  --fs-xs: 11px;
+  --fs-sm: 12px;
+  --fs-base: 13px;
+  --fs-md: 14px;
+  --fs-lg: 15px;
+  --fs-xl: 19px;
+  --fs-2xl: 20px;
+  --fs-3xl: 22px;
+  --fs-4xl: 26px;
+  --fs-5xl: 28px;
+  --fs-6xl: 48px;
+
+  /* spacing scale — for new/changed layout work; existing rules are migrated incrementally */
+  --sp-1: 4px;
+  --sp-2: 8px;
+  --sp-3: 12px;
+  --sp-4: 16px;
+  --sp-5: 20px;
+  --sp-6: 24px;
+  --sp-7: 32px;
+}
+
+/* Default (dark) tokens also apply when no data-theme is set, so a bare
+   page renders on-brand without extra wiring. */
+:root,
+html[data-theme='dark'] {
+  --bg: #0c1113;
+  --bg2: #161d20;
+  --bg3: #1e262a;
+  --bg4: #283136;
+  --border: #263136;
+  --border2: #3a4750;
+  --text: #eef3f4;
+  --text2: #c3d0d3;
+  --text3: #9db0b5;
+  --accent: #e8a53f;
+  --accent2: #f6c374;
+  --accent-bg: #332712;
+  --accent-border: #7a5a24;
+  --green: #5ecf8a;
+  --green-bg: #12301f;
+  --green-border: #2c6b47;
+  --amber: #e8bd5a;
+  --amber-bg: #33270f;
+  --amber-border: #7a5721;
+  --red: #e37864;
+  --red-bg: #331912;
+  --red-border: #7a3626;
+  --blue: #6fa8c4;
+  --purple: #b086dd;
+
+  /* identity colors for side-by-side plans (Compare); deliberately not green/amber/red, which mean good/caution/bad */
+  --plan-a: #6fa8c4;
+  --plan-b: #b086dd;
+  --plan-c: #4fb5a8;
+  --on-plan: #0c1113;
+
+  /* the historical-returns model: rose, so it never reads as a plan identity (blue/purple/teal) or as green/amber/red status. Amber (--accent) is the assumed model. */
+  --hist: #d985c0;
+  --hist-bg: #2a1826;
+  --hist-border: #6b3a62;
+
+  /* One colour per person, account and milestone on every chart, badge and legend. Those that read a
+     palette token follow it into the light theme, which restates only the plain colours below. */
+  --person-1: var(--blue);
+  --person-1-bg: #15262f;
+  --person-1-border: #355a6e;
+  --person-2: var(--green);
+  --person-2-bg: var(--green-bg);
+  --person-2-border: var(--green-border);
+
+  --acct-p1-pretax: var(--blue);
+  --acct-p1-roth: var(--accent);
+  --acct-p1-taxable: var(--purple);
+  --acct-p1-hsa: var(--green);
+  --acct-p1-cash: var(--border2);
+  --acct-p2-pretax: var(--accent2);
+  --acct-p2-roth: #d8c94e;
+  --acct-p2-taxable: #876aa9;
+  --acct-p2-hsa: #419463;
+  --acct-p2-cash: #2c363c;
+  --acct-inherited: var(--hist);
+  --acct-home: #4fb5a8;
+  --acct-debt: var(--red);
+
+  --milestone-now: var(--accent);
+  --milestone-reached: var(--green);
+  --milestone-retire: var(--amber);
+  --milestone-ss: var(--purple);
+  --milestone-rmd: var(--blue);
+
+  /* layered-elevation trio: translucent hairline + accent-tinted glow + composite ambient shadow */
+  --hairline: rgba(238, 243, 244, 0.07);
+  --glow: rgba(232, 165, 63, 0.32);
+  --shadow-ambient:
+    0 1px 0 rgba(255, 255, 255, 0.045) inset,
+    0 18px 40px -18px rgba(0, 0, 0, 0.7);
+}
+
+html[data-theme='light'] {
+  --bg: #eef1f3;
+  --bg2: #f8fafb;
+  --bg3: #eef1f0;
+  --bg4: #e2e7e6;
+  --border: #ccd3d6;
+  --border2: #aab5b8;
+  --text: #10181c;
+  --text2: #33424a;
+  --text3: #4a5a61;
+  --accent: #925300;
+  --accent2: #7d4c14;
+  --accent-bg: #f1e2c5;
+  --accent-border: #c99a4a;
+  --green: #237049;
+  --green-bg: #d7ece1;
+  --green-border: #5ba97e;
+  --amber: #895900;
+  --amber-bg: #f3e6c4;
+  --amber-border: #c99a4a;
+  --red: #ab4027;
+  --red-bg: #f3ddd6;
+  --red-border: #c96f56;
+  --blue: #396880;
+  --purple: #7850a6;
+
+  --plan-a: #386880;
+  --plan-b: #7850a6;
+  --plan-c: #1f6e66;
+  --on-plan: #ffffff;
+
+  --hist: #9e417b;
+  --hist-bg: #f3dce9;
+  --hist-border: #c97aa9;
+
+  --person-1-bg: #dfe9ef;
+  --person-1-border: #7fa3b6;
+  --acct-p2-pretax: #cf9440;
+  --acct-p2-roth: #9a8a00;
+  --acct-p2-taxable: #9a7cbc;
+  --acct-p2-hsa: #6b9f84;
+  --acct-p2-cash: #cbd2d4;
+  --acct-home: #1f6e66;
+
+  --hairline: rgba(16, 24, 28, 0.08);
+  --glow: rgba(168, 103, 31, 0.22);
+  --shadow-ambient:
+    0 1px 2px rgba(10, 15, 15, 0.04),
+    0 14px 30px -18px rgba(10, 15, 15, 0.16);
+}

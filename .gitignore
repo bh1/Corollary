@@ -1,0 +1,51 @@
+node_modules
+dist
+.DS_Store
+*.local
+vite.config.js
+src-tauri/target/
+src-tauri/gen/
+
+# Compiled app bundles / installers — distributed via GitHub Releases, never committed
+*.dmg
+*.app
+*.app.tar.gz
+*.dmg.tar.gz
+
+# Mobile icons (macOS-only app)
+src-tauri/icons/android/
+src-tauri/icons/ios/
+
+# Annual updater scratch — fetched IRS documents and per-run proposals
+scripts/annual-update/out/
+
+# Audit and refactor-check output
+scripts/refactor-equivalence/out/
+scripts/scenario-audit/out/
+
+# Secrets and signing material — never commit these
+.env
+.env.*
+!.env.example
+*.p12
+*.pem
+*.key
+*.pfx
+
+# Tax oracle (scripts/oracle): local Python venv
+scripts/oracle/.venv/
+scripts/oracle/__pycache__/
+scripts/oracle/out/
+
+# Vitest coverage report (npm run test:coverage)
+coverage/
+
+# Playwright e2e output
+tests/e2e/out/
+test-results/
+playwright-report/
+
+# Stryker mutation testing (npm run test:mutation)
+reports/mutation/
+.stryker-tmp/
+.vitest/

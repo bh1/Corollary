@@ -1,0 +1,16 @@
+/* Corollary UI kit — single styling entry point.
+   Rendered designs receive only this file's transitive @import closure, so
+   everything the components need (fonts, tokens, component rules) is reachable
+   from here. Fonts are system stacks (see tokens.css) — no external font
+   fetch, consistent with the app's no-cloud-dependency positioning. */
+
+@import './tokens.css';
+@import './components.css';
+
+body {
+  font-family: var(--font);
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.6;
+  font-weight: var(--font-weight-base, 400);
+}

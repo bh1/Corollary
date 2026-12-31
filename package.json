@@ -1,0 +1,89 @@
+{
+  "name": "corollary",
+  "version": "1.0.0",
+  "private": true,
+  "license": "MIT",
+  "type": "module",
+  "workspaces": [
+    "packages/*"
+  ],
+  "scripts": {
+    "frontend:dev": "vite",
+    "app:dev": "tauri dev",
+    "app:build": "CI=true RUSTFLAGS=\"--remap-path-prefix=$HOME=~\" tauri build",
+    "tauri": "tauri",
+    "prepare": "npm run build --workspace=@corollary/ui",
+    "build": "npm run build --workspace=@corollary/ui && vite build",
+    "test": "vitest run",
+    "bench": "vitest bench --run",
+    "equivalence": "node --import ./scripts/lib/register-ts.mjs scripts/refactor-equivalence/index.ts",
+    "test:watch": "vitest",
+    "test:coverage": "vitest run --coverage src/calc",
+    "test:e2e": "playwright test",
+    "typecheck": "tsc --noEmit && tsc -p tsconfig.scripts.json && tsc -p tsconfig.e2e.json",
+    "lint": "eslint src tests/e2e playwright.config.ts --ext .ts,.tsx --max-warnings 0",
+    "format": "prettier --write src",
+    "check:legal-refs": "node scripts/check-legal-refs.ts",
+    "update:annual": "node --import ./scripts/lib/register-ts.mjs scripts/annual-update/index.ts",
+    "annual:check": "node --import ./scripts/lib/register-ts.mjs scripts/annual-update/check.ts",
+    "icon:source": "node scripts/icon-source.ts",
+    "licenses": "node scripts/generate-notices.ts",
+    "check:plan-leak": "node --import ./scripts/lib/register-ts.mjs scripts/release/plan-leak.ts",
+    "latest-json": "node --import ./scripts/lib/register-ts.mjs scripts/release/latest-json.ts",
+    "oracle:parity": "node --import ./scripts/lib/register-ts.mjs scripts/oracle/parity.ts",
+    "oracle:cases": "node --import ./scripts/lib/register-ts.mjs scripts/oracle/generate_cases.ts",
+    "oracle:run": "scripts/oracle/.venv/bin/python -I scripts/oracle/run_oracle.py",
+    "oracle:report": "node --import ./scripts/lib/register-ts.mjs scripts/oracle/report.ts",
+    "oracle:benefit-cases": "node --import ./scripts/lib/register-ts.mjs scripts/oracle/generate_benefit_cases.ts",
+    "oracle:benefit-run": "scripts/oracle/.venv/bin/python -I scripts/oracle/run_benefit_oracle.py",
+    "test:mutation": "stryker run"
+  },
+  "dependencies": {
+    "@fontsource-variable/geist": "^5.3.1",
+    "@fontsource-variable/geist-mono": "^5.3.1",
+    "@tauri-apps/api": "^2.13.0",
+    "@tauri-apps/plugin-dialog": "^2.9.0",
+    "@tauri-apps/plugin-fs": "^2.8.0",
+    "@tauri-apps/plugin-opener": "^2.7.3",
+    "@tauri-apps/plugin-process": "^2.4.0",
+    "@tauri-apps/plugin-updater": "^2.14.1",
+    "chart.js": "^4.6.3",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "zustand": "^5.1.1"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
+    "@playwright/test": "^1.66.1",
+    "@stryker-mutator/core": "^10.2.0",
+    "@stryker-mutator/vitest-runner": "^10.2.0",
+    "@tauri-apps/cli": "^2.13.1",
+    "@testing-library/dom": "^10.4.2",
+    "@testing-library/react": "^16.3.3",
+    "@types/node": "^26.6.12",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "@typescript-eslint/eslint-plugin": "^8.77.0",
+    "@typescript-eslint/parser": "^8.59.3",
+    "@typescript/native": "npm:typescript@^7.0.2",
+    "@vitejs/plugin-react": "^6.4.0",
+    "@vitest/coverage-v8": "^5.1.2",
+    "eslint": "^10.17.0",
+    "eslint-config-prettier": "^10.2.0",
+    "eslint-plugin-react-hooks": "^7.1.1",
+    "fast-check": "^5.0.1",
+    "jsdom": "^31.3.0",
+    "prettier": "^3.10.3",
+    "typescript": "npm:@typescript/typescript6@^6.0.2",
+    "vite": "^8.4.5",
+    "vitest": "^5.1.2"
+  },
+  "overrides": {
+    "@stryker-mutator/core": {
+      "minimatch": "^11.0.10"
+    },
+    "typed-rest-client": {
+      "qs": "^6.16.1"
+    }
+  }
+}
